@@ -1,17 +1,18 @@
 {
-  "version": "1.0.103",
+  "version": "1.0.104",
   "rc": 1,
-  "branch": "rc/1.0.103-rc.1",
-  "baseMaster": "dcebd738a478e51e575d6799cee16a7d3b92ab72",
+  "branch": "rc/1.0.104-rc.1",
+  "baseMaster": "f7228af99ca1561f764c5da93b25bd7c3f9f92f0",
+  "baseTag": "v1.0.103",
   "tasks": [
-    48
+    51
   ],
+  "taskRepository": "ControleOnline/ui-people",
   "frozen": true,
   "repositories": {
-    "ControleOnline/ui-people": "b020ac6db5061c7019609011638296112227da16"
+    "ControleOnline/ui-people": "e0b1dcf60ff8eeb4955297898a32a4df512b3fd6"
   },
   "validation": {
-    "scope": "Alinha o master do ui-people ao pacote publicado 1.0.103 (tag v1.0.103), que contem a correcao do timezone do Perfil (#48).",
-    "checks": "Arvore identica a v1.0.103 (publicada no npm e consumida pelo app master); Security aceito (#48)."
+    "rc1": "Botões Testar notificações/Notificações no perfil (ui-common#243), ui-common 1.2.159."
   }
 }
