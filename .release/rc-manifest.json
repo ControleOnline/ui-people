@@ -1,0 +1,18 @@
+{
+  "version": "1.0.104",
+  "rc": 1,
+  "branch": "rc/1.0.104-rc.1",
+  "baseMaster": "f7228af99ca1561f764c5da93b25bd7c3f9f92f0",
+  "baseTag": "v1.0.103",
+  "tasks": [
+    51
+  ],
+  "taskRepository": "ControleOnline/ui-people",
+  "frozen": true,
+  "repositories": {
+    "ControleOnline/ui-people": "e0b1dcf60ff8eeb4955297898a32a4df512b3fd6"
+  },
+  "validation": {
+    "rc1": "Botões Testar notificações/Notificações no perfil (ui-common#243), ui-common 1.2.159."
+  }
+}
