@@ -15,11 +15,9 @@ import PeopleAddressesPanel from '@controleonline/ui-people/src/react/components
 import { useProfileLoad } from '@controleonline/ui-people/src/react/utils/useProfileLoad';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {useMessage} from '@controleonline/ui-common/src/react/components/MessageService';
-import {app_type} from '@appType';
 import { createProfileAvatarHandlers } from '@controleonline/ui-people/src/react/utils/profileAvatarHandlers';
 import {resolveThemePalette} from '@controleonline/ui-layout/src/styles/branding';
 import {colors} from '@controleonline/ui-layout/src/styles/colors';
-import { isManagerAppType } from '@controleonline/ui-common/src/react/utils/managerOrderNotifications';
 import ProfileNotificationActions from '@controleonline/ui-common/src/react/components/ProfileNotificationActions';
 import { resolveLoggedUserId } from '@controleonline/ui-people/src/react/utils/profileSession';
 import {
@@ -57,7 +55,7 @@ import {
   EditableContactList,
 } from '@controleonline/ui-people/src/react/components/ProfileSections';
 import ProfileHeader from '@controleonline/ui-people/src/react/components/ProfileHeader';
-import { inlineStyle_1025_20, inlineStyle_1042_16, inlineStyle_1051_63 } from './Profile.styles';
+import { inlineStyle_1025_20, inlineStyle_1051_63 } from './Profile.styles';
 
 const Profile = ({ navigation }) => {
   const themeStore = useStore('theme');
@@ -239,11 +237,6 @@ const Profile = ({ navigation }) => {
       global.t?.t('people', 'label', 'select_timezone')
     );
   })();
-
-  const canConfigureManagerNotifications = useMemo(
-    () => isManagerAppType(app_type),
-    [],
-  );
 
   const avatarImageUrl = avatarOverride || getAvatarFromUser(user);
   const avatarEmail = emails[0]?.value || getPrimaryEmail(user?.email);
@@ -443,23 +436,6 @@ const Profile = ({ navigation }) => {
                   <Text style={styles.saveButtonText}>{global.t?.t("people", "label", "save")}</Text>
                 </>
               )}
-            </TouchableOpacity>
-          )}
-
-          {canConfigureManagerNotifications && (
-            <TouchableOpacity
-              style={styles.profileActionButton}
-              onPress={() => navigation.navigate('ManagerOrderNotificationsPage')}
-              activeOpacity={0.85}>
-              <Icon
-                name="notifications-active"
-                size={20}
-                color={palette.buttonText}
-                style={inlineStyle_1042_16}
-              />
-              <Text style={styles.profileActionButtonText}>
-                Configurar notificações de pedidos
-              </Text>
             </TouchableOpacity>
           )}
 
