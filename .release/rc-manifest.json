@@ -1,18 +1,18 @@
 {
-  "version": "1.0.105",
+  "version": "1.0.106",
   "rc": 1,
-  "branch": "rc/1.0.105-rc.1",
-  "baseMaster": "65cd96de576d18c07c58bb9d4eccaa6acdba6360",
-  "baseTag": "v1.0.104",
+  "branch": "rc/1.0.106-rc.1",
+  "baseMaster": "0a26cf28813f5339a2cdabf9283825b318f62a5c",
+  "baseTag": "v1.0.105",
   "tasks": [
-    57
+    55
   ],
   "taskRepository": "ControleOnline/ui-people",
   "frozen": true,
   "repositories": {
-    "ControleOnline/ui-people": "d457a1f1d9e8ba0a25da2e4b6390b9c51f475ec9"
+    "ControleOnline/ui-people": "4e0a5be418ce5b52eb9f07d11d1c514b622b77ea"
   },
   "validation": {
-    "rc1": "Perfil com um único botão Notificações (#57, ui-common#243): remove Configurar notificações de pedidos; ui-common 1.2.160 (bloco Este aparelho). PR dev #58, source-policy verde, Profile.notifications.test 3/3."
+    "rc1": "Renomeia referências agents-mcp -> agents-brain-community (#55): 6 arquivos (.github workers/manager workflow, AGENTS.md), sem runtime. PR dev #61 (f359b24); QA e Security aceitos. Cherry-pick -x de c3172e9 + 22080f0 sobre master."
   }
 }
