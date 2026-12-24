@@ -1,18 +1,20 @@
 {
-  "version": "1.0.106",
+  "version": "1.0.107",
   "rc": 1,
-  "branch": "rc/1.0.106-rc.1",
-  "baseMaster": "0a26cf28813f5339a2cdabf9283825b318f62a5c",
-  "baseTag": "v1.0.105",
+  "branch": "rc/1.0.107-rc.1",
+  "baseMaster": "f07c40a3e432977d0e77d6d60c0766e92a71d4d9",
+  "baseTag": "v1.0.106",
   "tasks": [
-    55
+    64
   ],
   "taskRepository": "ControleOnline/ui-people",
   "frozen": true,
   "repositories": {
-    "ControleOnline/ui-people": "4e0a5be418ce5b52eb9f07d11d1c514b622b77ea"
+    "ControleOnline/ui-people": "f5427276c689e11bbd11f25142bdac156d6b4193"
   },
-  "validation": {
-    "rc1": "Renomeia referências agents-mcp -> agents-brain-community (#55): 6 arquivos (.github workers/manager workflow, AGENTS.md), sem runtime. PR dev #61 (f359b24); QA e Security aceitos. Cherry-pick -x de c3172e9 + 22080f0 sobre master."
+  "composition": {
+    "task-64": [
+      "15c588daf754a6f78f9fa6b448710cdbbe20a326"
+    ]
   }
 }
