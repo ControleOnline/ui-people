@@ -1,0 +1,25 @@
+name: Unit tests
+
+on:
+  pull_request:
+    branches: [dev, staging, master]
+  push:
+    branches: ['task-*']
+
+permissions:
+  contents: read
+
+jobs:
+  # Source-only contract tests: they read files with fs and need no package install
+  # (ui-people has no devDependencies). Add a test here once it runs this way.
+  contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Profile notifications contract (ui-common#243, #51, #57)
+        run: |
+          npx --yes jest@29.7.0 --ci --rootDir . \
+            src/tests/react/pages/Profile.notifications.test.js
