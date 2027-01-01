@@ -15,8 +15,7 @@ export const createProfileAvatarHandlers = ({
   authActions,
   navigation,
 }) => {
-  const handleLogout = () => {
-    authActions.logOut();
+  const goToSignIn = () =>
     navigation.reset({
       index: 0,
       routes: [
@@ -26,6 +25,10 @@ export const createProfileAvatarHandlers = ({
         },
       ],
     });
+
+  const handleLogout = () => {
+    authActions.logOut();
+    goToSignIn();
   };
 
   const handleAvatarChanged = async () => {
@@ -74,5 +77,5 @@ export const createProfileAvatarHandlers = ({
     });
   };
 
-  return { handleLogout, handleAvatarChanged, attachAvatarFile, uploadAvatarFile };
+  return { handleLogout, goToSignIn, handleAvatarChanged, attachAvatarFile, uploadAvatarFile };
 };
