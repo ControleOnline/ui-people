@@ -21,7 +21,7 @@ describe('Profile notification actions (ui-common#243)', () => {
 
   it('renders it with navigation and profile button styles before logout', () => {
     const renderIndex = profile.indexOf('<ProfileNotificationActions');
-    const logoutIndex = profile.indexOf('onPress={handleLogout}');
+    const logoutIndex = profile.indexOf('onPress={logoutChoice.request}');
     expect(renderIndex).toBeGreaterThan(-1);
     expect(logoutIndex).toBeGreaterThan(renderIndex);
     const render = profile.slice(renderIndex, logoutIndex);
