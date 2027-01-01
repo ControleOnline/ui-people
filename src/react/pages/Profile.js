@@ -55,6 +55,7 @@ import {
   EditableContactList,
 } from '@controleonline/ui-people/src/react/components/ProfileSections';
 import ProfileHeader from '@controleonline/ui-people/src/react/components/ProfileHeader';
+import SsoLogoutModal, {useSsoLogoutChoice} from '@controleonline/ui-people/src/react/components/SsoLogoutModal';
 import { inlineStyle_1025_20, inlineStyle_1051_63 } from './Profile.styles';
 
 const Profile = ({ navigation }) => {
@@ -243,6 +244,7 @@ const Profile = ({ navigation }) => {
 
   const {
     handleLogout,
+    goToSignIn,
     handleAvatarChanged,
     attachAvatarFile,
     uploadAvatarFile,
@@ -256,6 +258,8 @@ const Profile = ({ navigation }) => {
     authActions,
     navigation,
   });
+  // SSO session: "Sair" asks this app / all apps (app-community#2331); legacy keeps the direct logout.
+  const logoutChoice = useSsoLogoutChoice({onLegacyLogout: handleLogout, onSignedOut: goToSignIn});
 
   const saveUserTimezone = useCallback(
     async nextTimezoneId => {
@@ -448,7 +452,7 @@ const Profile = ({ navigation }) => {
 
           <TouchableOpacity
             style={styles.profileActionButton}
-            onPress={handleLogout}
+            onPress={logoutChoice.request}
             activeOpacity={0.85}>
             <Icon
               name="logout"
@@ -460,7 +464,7 @@ const Profile = ({ navigation }) => {
               {global.t?.t("people", "label", "logout")}
             </Text>
           </TouchableOpacity>
-
+          <SsoLogoutModal choice={logoutChoice} />
         </View>
       </ScrollView>
     </SafeAreaView>
